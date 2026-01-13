@@ -23,4 +23,12 @@ void main() {
       expect(calculator.add('42'), 42);
     });
   });
+  test('should return sum of two comma-separated numbers', () {
+    // Arrange
+    final calculator = StringCalculator();
+
+    // Act & Assert
+    expect(calculator.add('1,2'), 3);
+    expect(calculator.add('5,10'), 15);
+  });
 }
