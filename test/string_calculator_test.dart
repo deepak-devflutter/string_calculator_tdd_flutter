@@ -56,6 +56,33 @@ void main() {
       expect(calculator.add('//|\n1|2|3'), 6);
       expect(calculator.add('//sep\n2sep3'), 5);
     });
+    test('should throw exception for negative numbers', () {
+      // Arrange
+      final calculator = StringCalculator();
+
+      // Act & Assert
+      expect(
+            () => calculator.add('1,-2,3'),
+        throwsA(
+          predicate((e) =>
+          e.toString().contains('negatives not allowed') &&
+              e.toString().contains('-2')
+          ),
+        ),
+      );
+
+      expect(
+            () => calculator.add('-1,-2,3,-4'),
+        throwsA(
+          predicate((e) =>
+          e.toString().contains('negatives not allowed') &&
+              e.toString().contains('-1') &&
+              e.toString().contains('-2') &&
+              e.toString().contains('-4')
+          ),
+        ),
+      );
+    });
   });
 
 }

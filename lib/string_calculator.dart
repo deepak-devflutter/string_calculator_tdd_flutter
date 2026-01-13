@@ -32,10 +32,21 @@ class StringCalculator {
 
   int _calculateSum(String numbers) {
     final parts = numbers.split(',');
+    final parsedNumbers = parts.map(int.parse).toList();
+
+    _validateNoNegatives(parsedNumbers);
+
     int sum = 0;
-    for (final part in parts) {
-      sum += int.parse(part);
+    for (final number in parsedNumbers) {
+      sum += number;
     }
     return sum;
+  }
+
+  void _validateNoNegatives(List<int> numbers) {
+    final negatives = numbers.where((n) => n < 0).toList();
+    if (negatives.isNotEmpty) {
+      throw Exception('negatives not allowed: ${negatives.join(', ')}');
+    }
   }
 }
