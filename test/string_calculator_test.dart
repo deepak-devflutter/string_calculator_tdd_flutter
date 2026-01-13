@@ -22,13 +22,31 @@ void main() {
       expect(calculator.add('5'), 5);
       expect(calculator.add('42'), 42);
     });
-  });
-  test('should return sum of two comma-separated numbers', () {
-    // Arrange
-    final calculator = StringCalculator();
+    test('should return sum of two comma-separated numbers', () {
+      // Arrange
+      final calculator = StringCalculator();
 
-    // Act & Assert
-    expect(calculator.add('1,2'), 3);
-    expect(calculator.add('5,10'), 15);
+      // Act & Assert
+      expect(calculator.add('1,2'), 3);
+      expect(calculator.add('5,10'), 15);
+    });
+    test('should return sum of multiple comma-separated numbers', () {
+      // Arrange
+      final calculator = StringCalculator();
+
+      // Act & Assert
+      expect(calculator.add('1,2,3'), 6);
+      expect(calculator.add('1,2,3,4,5'), 15);
+      expect(calculator.add('10,20,30,40'), 100);
+    });
+    test('should handle newline as delimiter', () {
+      // Arrange
+      final calculator = StringCalculator();
+
+      // Act & Assert
+      expect(calculator.add('1\n2,3'), 6);
+      expect(calculator.add('1\n2\n3'), 6);
+    });
   });
+
 }

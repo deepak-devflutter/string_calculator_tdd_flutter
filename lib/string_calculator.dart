@@ -4,7 +4,8 @@ class StringCalculator {
       return 0;
     }
 
-    final parts = numbers.split(',');
+    final normalized = numbers.replaceAll('\n', ',');
+    final parts = normalized.split(',');
     int sum = 0;
     for (final part in parts) {
       sum += int.parse(part);
